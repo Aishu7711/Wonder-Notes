@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🌸 Wonder Notes Dashboard 🌸</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌸 Wonder Notes 🌸</h1>
+
+        <h3>Welcome, {{ username }}! 💖</h3>
+
+        <form method="POST">
+
+            <textarea name="note"
+                      rows="4"
+                      placeholder="Write your magical note here..."
+                      required></textarea>
+
+            <br><br>
+
+            <button type="submit">✨ Add Note</button>
+
+        </form>
+
+        <h2>📝 Your Notes</h2>
+
+        {% if notes %}
+            <ul>
+            {% for note in notes %}
+                <li>
+                    {{ note[1] }}
+
+                    <br><br>
+
+                    <a href="/edit_note/{{ note[0] }}">
+                        <button type="button">✏️ Edit</button>
+                    </a>
+
+                    <a href="/delete_note/{{ note[0] }}">
+                        <button type="button">🗑️ Delete</button>
+                    </a>
+                </li>
+            {% endfor %}
+            </ul>
+
+        {% else %}
+
+            <p>🌷 No notes yet. Start writing your first wonder note!</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/logout">
+            <button type="button">🚪 Logout</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
